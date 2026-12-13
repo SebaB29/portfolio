@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Sebastián Brizuela — Portfolio</title>
+  <meta name="description" content="Portfolio de Sebastián Brizuela, estudiante de Ingeniería Informática en la UBA y desarrollador de software.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <style>
+    /* ==========================================================================
+       Variables de diseño: Obsidian Glass / Deep Slate (Tema Oscuro Único)
+       ========================================================================== */
+    :root {
+      --bg-base: #090b10;
+      --bg-elevated: #0f131c;
+      --glass-bg: rgba(15, 19, 28, 0.72);
+      --glass-bg-hover: rgba(22, 28, 41, 0.88);
+      --border-subtle: #1e2636;
+      --border-hover: rgba(56, 189, 248, 0.42);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56, 189, 248, 0.13), transparent 60%),
+        radial-gradient(ellipse 70% 45% at 88% 8%, rgba(129, 140, 248, 0.12), transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       Barra de navegación flotante (Glassmorphism)
+       ========================================================================== */
+    .navbar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      max-width: 1112px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(9, 11, 16, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.2));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent-cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-cv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cv-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       Hero Section & Ficha Técnica
+       ========================================================================== */
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+      animation: pulse 2.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(0.88); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.85rem, 6vw, 4.75rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      background: linear-gradient(135deg, #ffffff 35%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(148, 163, 184, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-color: transparent;
+      color: #060911;
+      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.45);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #7dd3fc, #a5b4fc);
+      border-color: transparent;
+      color: #060911;
+      box-shadow: 0 12px 28px -6px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Ficha Técnica */
+    .spec-card {
+      background: linear-gradient(160deg, rgba(17, 23, 36, 0.85), rgba(11, 15, 23, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    .spec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .spec-header-title {
+      color: var(--accent-cyan);
+      font-weight: 500;
+    }
+
+    .spec-header-tag {
+      color: var(--text-muted);
+    }
+
+    .spec-list {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(30, 38, 54, 0.75);
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .spec-row dt {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .spec-row dd {
+      margin: 0;
+      text-align: right;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .role-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      line-height: 1.38;
+    }
+
+    .role-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .email-text {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .copy-btn.is-copied {
+      background: rgba(52, 211, 153, 0.16);
+      border-color: var(--accent-emerald);
+      color: var(--accent-emerald);
+    }
+
+    /* ==========================================================================
+       Secciones generales y encabezados limpios
+       ========================================================================== */
+    .section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px 32px;
+    }
+
+    /* ==========================================================================
+       01 · Sobre mí
+       ========================================================================== */
+    .about-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: justify;
+    }
+
+    .about-lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.12rem, 1.8vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .about-text {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       02 · Formación
+       ========================================================================== */
+    .timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 20px;
+      align-items: baseline;
+      padding: 20px 24px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .timeline-item:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(129, 140, 248, 0.38);
+    }
+
+    .timeline-when {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-indigo);
+    }
+
+    .timeline-when::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-indigo);
+      box-shadow: 0 0 8px rgba(129, 140, 248, 0.7);
+      flex-shrink: 0;
+    }
+
+    .timeline-body h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-body p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       03 · Tecnologías
+       ========================================================================== */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .stack-card {
+      grid-column: span 2;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stack-card:nth-child(4),
+    .stack-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .stack-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-cyan);
+    }
+
+    .pill-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.1);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       04 · Proyectos Destacados (Grilla 2x2)
+       ========================================================================== */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .featured-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      height: 100%;
+      padding: 26px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-3px);
+      background: var(--glass-bg-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .featured-cat {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-cyan);
+    }
+
+    .card-arrow {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .featured-card:hover .card-arrow {
+      color: var(--accent-cyan);
+      transform: translate(3px, -3px);
+    }
+
+    .featured-card h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .featured-card:hover h3 {
+      color: #7dd3fc;
+    }
+
+    .featured-card p {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .tag-row {
+      list-style: none;
+      margin: 0;
+      padding: 14px 0 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mini-tag {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    /* ==========================================================================
+       05 · Explorador de Repositorios (Grilla uniforme de 2 columnas)
+       ========================================================================== */
+    .repo-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #e0f2fe;
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-secondary);
+    }
+
+    .filter-btn[aria-pressed="true"] .filter-count {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      max-width: 320px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(9, 11, 16, 0.75);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-cyan);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .repo-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      height: 100%;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--border-hover);
+    }
+
+    .repo-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .cat-web {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #7dd3fc;
+    }
+
+    .cat-data {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #6ee7b7;
+    }
+
+    .cat-games {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fcd34d;
+    }
+
+    .cat-sys {
+      background: rgba(129, 140, 248, 0.14);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      color: #c7d2fe;
+    }
+
+    .repo-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.06rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      word-break: break-word;
+      transition: color 0.2s ease;
+    }
+
+    .repo-card:hover .repo-title {
+      color: #7dd3fc;
+    }
+
+    .repo-card:hover .card-arrow {
+      color: var(--accent-cyan);
+      transform: translate(2px, -2px);
+    }
+
+    .repo-desc {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .repo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .repo-tag {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .more-container {
+      display: flex;
+      justify-content: center;
+      margin-top: 24px;
+    }
+
+    .more-btn {
+      padding: 11px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--glass-bg);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .more-btn:hover {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: var(--accent-cyan);
+      color: #ffffff;
+    }
+
+    .more-btn[hidden] {
+      display: none;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .footer {
+      margin-top: 48px;
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* ==========================================================================
+       Responsive
+       ========================================================================== */
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stack-card {
+        grid-column: span 1;
+      }
+
+      .stack-card:nth-child(4),
+      .stack-card:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .stack-card:nth-child(5) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stack-grid,
+      .featured-grid,
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stack-card,
+      .stack-card:nth-child(4),
+      .stack-card:nth-child(5) {
+        grid-column: span 1;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .spec-row {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .spec-row dd,
+      .role-lines,
+      .contact-inline {
+        text-align: left;
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+
+      .search-box {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación flotante -->
+  <div class="navbar-wrap">
+    <header class="navbar">
+      <a href="#" class="brand">
+        <span class="brand-badge">SB</span>
+        <span>Sebastián Brizuela</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a class="nav-link" href="#sobre-mi">Sobre mí</a>
+        <a class="nav-link" href="#formacion">Formación</a>
+        <a class="nav-link" href="#stack">Tecnologías</a>
+        <a class="nav-link" href="#destacados">Destacados</a>
+        <a class="nav-link" href="#repos">Repositorios</a>
+      </nav>
+
+      <a class="nav-cv-btn" href="cv-sebastian-brizuela.pdf" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>CV (PDF)</span>
+      </a>
+    </header>
+  </div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Presentación">
+      <div class="hero-grid">
+        <div>
+          <div class="location-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Ingeniería Informática · UBA · Buenos Aires, Argentina</span>
+          </div>
+
+          <h1 class="hero-title">Sebastián Brizuela</h1>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#repos">Ver repositorios</a>
+            <a class="btn" href="cv-sebastian-brizuela.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>
+            <a class="btn" href="https://github.com/SebaB29" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/in/sbrizuela/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+        <!-- Ficha Técnica -->
+        <aside class="spec-card" aria-label="Ficha técnica">
+          <div class="spec-header">
+            <span class="spec-header-title">FICHA TÉCNICA</span>
+            <span class="spec-header-tag">UBA · FIUBA</span>
+          </div>
+
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Rol</dt>
+              <dd>
+                <div class="role-lines">
+                  <span>Estudiante de Ingeniería Informática</span>
+                  <span class="role-sub">Desarrollador de software</span>
+                </div>
+              </dd>
+            </div>
+
+            <div class="spec-row">
+              <dt>Idiomas</dt>
+              <dd>Español (nativo), inglés (intermedio)</dd>
+            </div>
+
+            <div class="spec-row">
+              <dt>Contacto</dt>
+              <dd>
+                <div class="contact-inline">
+                  <span class="email-text" id="email-address">sebita29@gmail.com</span>
+                  <button type="button" class="copy-btn" id="copy-email-btn">Copiar</button>
+                </div>
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 · Sobre mí -->
+    <section class="section" id="sobre-mi">
+      <div class="section-head">
+        <div class="section-kicker">01 · Perfil</div>
+        <h2 class="section-title">Sobre mí</h2>
+      </div>
+
+      <div class="glass-panel about-content">
+        <p class="about-lead">Soy estudiante de Ingeniería Informática en la Universidad de Buenos Aires (UBA), con una fuerte orientación hacia el diseño de sistemas y la resolución estructurada de problemas complejos.</p>
+        <p class="about-text">A través de proyectos académicos y desarrollos propios gané experiencia práctica en todo el ciclo de vida del software: desde la arquitectura y planificación inicial hasta la implementación, el testing y el despliegue. Me gusta el trabajo colaborativo, priorizando la comunicación clara, el código limpio y la adaptación a distintas metodologías de trabajo.</p>
+        <p class="about-text">Actualmente busco mi primera oportunidad formal como Desarrollador Trainee o Junior dentro de un equipo técnico donde pueda aportar compromiso, construir soluciones confiables y seguir creciendo profesionalmente.</p>
+      </div>
+    </section>
+
+    <!-- 02 · Formación -->
+    <section class="section" id="formacion">
+      <div class="section-head">
+        <div class="section-kicker">02 · Trayectoria</div>
+        <h2 class="section-title">Formación</h2>
+      </div>
+
+      <ul class="timeline">
+        <li class="timeline-item">
+          <span class="timeline-when">Presente</span>
+          <div class="timeline-body">
+            <h3>Universidad de Buenos Aires (UBA)</h3>
+            <p>Ingeniería Informática, cursando la carrera.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-when">2016</span>
+          <div class="timeline-body">
+            <h3>Colegio Martín y Omar</h3>
+            <p>Bachiller en Ciencias Sociales.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-when">Certificación</span>
+          <div class="timeline-body">
+            <h3>Análisis de Datos en Python · ITBA</h3>
+            <p>Pandas, NumPy y Matplotlib para manipulación de datasets.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-when">Certificación</span>
+          <div class="timeline-body">
+            <h3>Curso de SQL Server · Unión Informática</h3>
+            <p>Consultas avanzadas, joins, agregaciones y modelado relacional.</p>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-when">Certificación</span>
+          <div class="timeline-body">
+            <h3>Curso Introductorio de Python · ITBA</h3>
+            <p>Lógica de programación y sintaxis.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 03 · Tecnologías -->
+    <section class="section" id="stack">
+      <div class="section-head">
+        <div class="section-kicker">03 · Stack Técnico</div>
+        <h2 class="section-title">Tecnologías</h2>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3 class="stack-card-title">Lenguajes de Programación</h3>
+          <ul class="pill-list">
+            <li class="pill">Python</li>
+            <li class="pill">C++</li>
+            <li class="pill">Java</li>
+            <li class="pill">SQL</li>
+            <li class="pill">Rust</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title">Herramientas y Entornos</h3>
+          <ul class="pill-list">
+            <li class="pill">Git</li>
+            <li class="pill">GitHub</li>
+            <li class="pill">GitLab</li>
+            <li class="pill">Linux</li>
+            <li class="pill">Postman</li>
+            <li class="pill">Jira</li>
+            <li class="pill">Trello</li>
+            <li class="pill">Docker</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title">Metodologías y Prácticas</h3>
+          <ul class="pill-list">
+            <li class="pill">TDD</li>
+            <li class="pill">Clean Code</li>
+            <li class="pill">Programación Orientada a Objetos</li>
+            <li class="pill">Scrum</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title">Análisis de Datos y ML</h3>
+          <ul class="pill-list">
+            <li class="pill">Pandas</li>
+            <li class="pill">NumPy</li>
+            <li class="pill">Scikit-Learn</li>
+            <li class="pill">Matplotlib</li>
+            <li class="pill">NLP</li>
+          </ul>
+        </div>
+
+        <div class="stack-card">
+          <h3 class="stack-card-title">Concurrencia y Redes</h3>
+          <ul class="pill-list">
+            <li class="pill">Arquitectura Cliente-Servidor</li>
+            <li class="pill">Sockets TCP/IP</li>
+            <li class="pill">Programación Multihilo (Multithreading)</li>
+            <li class="pill">Wireshark</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Proyectos Destacados -->
+    <section class="section" id="destacados">
+      <div class="section-head">
+        <div class="section-kicker">04 · Selección</div>
+        <h2 class="section-title">Proyectos destacados</h2>
+      </div>
+
+      <div class="featured-grid">
+        <a class="featured-card" href="https://github.com/SebaB29/my-fiuba-gym-bro" target="_blank" rel="noopener">
+          <div>
+            <div class="featured-top">
+              <span class="featured-cat">Fullstack · equipo</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>MyFiubaGymBro</h3>
+            <p>Plataforma web para el bienestar de estudiantes de FIUBA. Backend en capas (routers, DTOs, servicios y repositorios) con FastAPI y SQLAlchemy, frontend interactivo en React y TypeScript, y migraciones con Alembic.</p>
+          </div>
+          <ul class="tag-row">
+            <li class="mini-tag">FastAPI</li>
+            <li class="mini-tag">React</li>
+            <li class="mini-tag">PostgreSQL</li>
+            <li class="mini-tag">Docker</li>
+          </ul>
+        </a>
+
+        <a class="featured-card" href="https://github.com/SebaB29/reservas-hoteles" target="_blank" rel="noopener">
+          <div>
+            <div class="featured-top">
+              <span class="featured-cat">Datos y ML · equipo</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Reservas de hoteles</h3>
+            <p>Predicción de cancelaciones de reservas hoteleras con un pipeline completo: EDA, limpieza de datos y modelos que van desde árboles de decisión hasta Stacking con XGBoost. Competencia de Kaggle.</p>
+          </div>
+          <ul class="tag-row">
+            <li class="mini-tag">Python</li>
+            <li class="mini-tag">Pandas</li>
+            <li class="mini-tag">scikit-learn</li>
+            <li class="mini-tag">XGBoost</li>
+          </ul>
+        </a>
+
+        <a class="featured-card" href="https://github.com/SebaB29/room-RTC" target="_blank" rel="noopener">
+          <div>
+            <div class="featured-top">
+              <span class="featured-cat">Sistemas · equipo</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>RoomRTC</h3>
+            <p>Sistema de videoconferencia WebRTC escrito en Rust. Servidor de señalización, negociación SDP, ICE con STUN y TURN, y cifrado DTLS/SRTP. Pila de red implementada desde cero.</p>
+          </div>
+          <ul class="tag-row">
+            <li class="mini-tag">Rust</li>
+            <li class="mini-tag">WebRTC</li>
+            <li class="mini-tag">H.264</li>
+            <li class="mini-tag">STUN · TURN</li>
+          </ul>
+        </a>
+
+        <a class="featured-card" href="https://github.com/SebaB29/courtside" target="_blank" rel="noopener">
+          <div>
+            <div class="featured-top">
+              <span class="featured-cat">Fullstack</span>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>CourtSide</h3>
+            <p>Mesa de control y marcador en vivo para partidos de básquet. Registra jugadas, faltas, tiempos muertos y estadísticas, con las reglas del juego aplicadas en el backend con FastAPI y SQLite.</p>
+          </div>
+          <ul class="tag-row">
+            <li class="mini-tag">FastAPI</li>
+            <li class="mini-tag">SQLite</li>
+            <li class="mini-tag">JavaScript</li>
+            <li class="mini-tag">Docker</li>
+          </ul>
+        </a>
+      </div>
+    </section>
+
+    <!-- 05 · Repositorios -->
+    <section class="section" id="repos">
+      <div class="section-head">
+        <div class="section-kicker">05 · Código Fuente</div>
+        <h2 class="section-title">Repositorios</h2>
+      </div>
+
+      <div class="repo-controls">
+        <div class="filter-group" role="group" aria-label="Filtrar repositorios por categoría">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">
+            <span>Todos</span>
+            <span class="filter-count" id="count-all">25</span>
+          </button>
+          <button type="button" class="filter-btn" data-cat="web" aria-pressed="false">
+            <span>Web y backend</span>
+            <span class="filter-count" id="count-web">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-cat="data" aria-pressed="false">
+            <span>Datos y ML</span>
+            <span class="filter-count" id="count-data">4</span>
+          </button>
+          <button type="button" class="filter-btn" data-cat="games" aria-pressed="false">
+            <span>Juegos</span>
+            <span class="filter-count" id="count-games">6</span>
+          </button>
+          <button type="button" class="filter-btn" data-cat="sys" aria-pressed="false">
+            <span>Sistemas y académico</span>
+            <span class="filter-count" id="count-sys">11</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <label for="repo-search" style="position:absolute;left:-9999px">Buscar repositorio</label>
+          <input type="search" id="repo-search" class="search-input" placeholder="Buscar por nombre o tecnología..." autocomplete="off">
+        </div>
+      </div>
+
+      <p class="repo-status" id="repo-status" aria-live="polite"></p>
+
+      <div class="repo-grid" id="repo-grid"></div>
+
+      <div class="empty-state" id="repo-empty">
+        No se encontraron repositorios que coincidan con tu búsqueda.
+      </div>
+
+      <div class="more-container">
+        <button type="button" class="more-btn" id="repo-more-btn" hidden></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Sebastián Brizuela · Buenos Aires, Argentina</span>
+      <div class="footer-links">
+        <a href="cv-sebastian-brizuela.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a href="https://github.com/SebaB29" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sbrizuela/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const GH_BASE = "https://github.com/SebaB29/";
+      const INITIAL_LIMIT = 10;
+
+      const CATEGORY_META = {
+        web:   { label: "Web y backend",        badgeClass: "cat-web" },
+        data:  { label: "Datos y ML",           badgeClass: "cat-data" },
+        games: { label: "Juegos",               badgeClass: "cat-games" },
+        sys:   { label: "Sistemas y académico", badgeClass: "cat-sys" }
+      };
+
+      const REPOS = [
+        {
+          name: "my-fiuba-gym-bro",
+          cat: "web",
+          tags: ["fastapi", "react", "typescript", "postgresql", "sqlalchemy"],
+          desc: "Transforming student habits through code. A seamless, containerized fitness platform that bridges the gap between study sessions and healthy living with a modern Tech Stack."
+        },
+        {
+          name: "sistema-de-pedidos",
+          cat: "web",
+          tags: ["java", "spring-boot", "jwt-authentication", "rest-api", "layered-architecture"],
+          desc: "Robust enterprise order management engine. Scalable Spring Boot backend featuring secure auth, real-time inventory control, and automated notifications. Built with Agile excellence."
+        },
+        {
+          name: "courtside",
+          cat: "web",
+          tags: ["python", "fastapi", "sqlite", "sqlalchemy", "docker"],
+          desc: "Mesa de control, marcador y estadísticas en vivo para partidos de básquet con FastAPI, SQLite y frontend web interactivo."
+        },
+        {
+          name: "chat-backend-service",
+          cat: "web",
+          tags: ["python", "fastapi", "websockets", "postgresql", "docker"],
+          desc: "FastAPI-powered real-time chat service built with WebSockets and PostgreSQL. Features event-driven messaging, channel isolation, RFC 7807 error handling, and a zero-dependency HTML client."
+        },
+        {
+          name: "reservas-hoteles",
+          cat: "data",
+          tags: ["python", "pandas", "scikit-learn", "xgboost", "machine-learning"],
+          desc: "Predictive analytics engine to reduce hotel revenue loss. A complete ML pipeline featuring EDA, advanced Feature Engineering, and Model Stacking (XGBoost, Random Forest, Neural Networks) to forecast cancellations with high precision."
+        },
+        {
+          name: "criticas-peliculas",
+          cat: "data",
+          tags: ["python", "natural-language-processing", "sentiment-analysis", "scikit-learn", "xgboost"],
+          desc: "Advanced NLP Sentiment Analysis engine for Spanish movie reviews. Featuring rigorous text normalization, TF-IDF vectorization, and benchmarking of high-performance classifiers (Naive Bayes, XGBoost, Neural Networks)."
+        },
+        {
+          name: "titanic",
+          cat: "data",
+          tags: ["python", "pandas", "etl", "data-cleaning", "database"],
+          desc: "Robust ETL pipeline for the Titanic dataset. Transforming raw, inconsistent data into a clean, normalized SQLite database through rigorous cleaning, imputation, and schema design."
+        },
+        {
+          name: "curso-data-analysis",
+          cat: "data",
+          tags: ["python", "pandas", "matplotlib", "data-analysis", "data-visualization"],
+          desc: "Data Analysis with Python (IEEE): Advanced DataFrame manipulation with Pandas and data visualization using Matplotlib. Includes interactive Google Colab notebooks with practical data cleaning and plotting exercises."
+        },
+        {
+          name: "andypolis",
+          cat: "games",
+          tags: ["cpp", "object-oriented-programming", "strategy-game", "turn-based", "pvp"],
+          desc: "Build, sabotage, and conquer in Andypolis. A C++ grid-based strategy game emphasizing robust architecture, Valgrind-verified stability, and complex resource economies."
+        },
+        {
+          name: "tetris",
+          cat: "games",
+          tags: ["python", "object-oriented-programming", "gamelib", "arcade", "tetris"],
+          desc: "A classic puzzle engine re-imagined with Python. Featuring persistent SQLite3 scoring, dynamic piece loading from external configs, and robust OOP logic. Clean architecture for a retro favorite."
+        },
+        {
+          name: "snake",
+          cat: "games",
+          tags: ["python", "object-oriented-programming", "gamelib", "arcade", "snake"],
+          desc: "A classic arcade experience re-engineered with Python. Showcasing modular OOP architecture, custom collision logic, and strategic level design. Clean code meets retro gaming."
+        },
+        {
+          name: "tateti",
+          cat: "games",
+          tags: ["python", "structured-programming", "gamelib", "tic-tac-toe", "pvp"],
+          desc: "Classic Tic-Tac-Toe built with Python. Showcasing structured programming, graphical grid interaction, and automatic win-condition detection."
+        },
+        {
+          name: "chase",
+          cat: "games",
+          tags: ["python", "structured-programming", "gamelib", "arcade", "chase"],
+          desc: "A strategic survival engine in Python. Outsmart lethal AI robots using tactical grid movement, collision physics, and environment manipulation. Pure logic, no escape."
+        },
+        {
+          name: "hangman-game",
+          cat: "games",
+          tags: ["python", "structured-programming", "gamelib", "arcade", "word-game"],
+          desc: "Interactive Hangman engine built with Python. Featuring dynamic word selection from external resources, custom life systems, and a lightweight graphical interface."
+        },
+        {
+          name: "sistemas-operativos",
+          cat: "sys",
+          tags: ["c", "operating-system", "linux", "filesystem", "scheduler"],
+          desc: "Desarrollo de componentes de Kernel: Scheduler sobre exokernel JOS (x86), Shell interactivo y Filesystem en memoria (RAM-based) mediante FUSE. Implementación de IPC (pipes), gestión de procesos (fork) y planificación de CPU."
+        },
+        {
+          name: "rust-the-forth",
+          cat: "sys",
+          tags: ["rust", "forth-interpreter", "stack-based-language", "university-project"],
+          desc: "A high-integrity Forth-79 interpreter built with memory-safe Rust. Featuring a zero-dependency stack engine, dynamic word definitions, and 100% \"No Unsafe\" code. Performance meets strict safety."
+        },
+        {
+          name: "room-RTC",
+          cat: "sys",
+          tags: ["rust", "webrtc", "p2p", "networking", "video-streaming"],
+          desc: "A custom-built WebRTC stack in Rust. Real-time P2P video conferencing featuring H.264 encoding, NAT traversal (STUN/ICE), and secure media transport. No high-level wrappers, just pure Rusty networking."
+        },
+        {
+          name: "bubblesort-assembly",
+          cat: "sys",
+          tags: ["assembly", "asm", "bubble-sort", "low-level-programming", "sorting-algorithms"],
+          desc: "Implementación de BubbleSort en lenguaje ensamblador para la materia Organización del Computador. Manejo de archivos, manipulación de registros y lógica de ordenamiento ascendente/descendente a bajo nivel."
+        },
+        {
+          name: "algoritmos-y-programacion-I",
+          cat: "sys",
+          tags: ["python", "data-structures", "object-oriented-programming", "recursion", "linked-list"],
+          desc: "Fundamentos de Algoritmos y Estructuras de Datos en Python. Implementaciones de TDA (Pilas, Colas, Listas Enlazadas), resolución de problemas mediante recursividad y Programación Orientada a Objetos (POO)."
+        },
+        {
+          name: "algoritmos-y-programacion-III",
+          cat: "sys",
+          tags: ["smalltalk", "object-oriented-programming", "test-driven-development", "university-assignment"],
+          desc: "Programación Orientada a Objetos pura en Smalltalk. Implementación de modelos de dominio complejos mediante TDD, polimorfismo avanzado y Patrones de Diseño (State, Strategy, Observer). Enfoque en código limpio y mantenibilidad."
+        },
+        {
+          name: "teoria-de-algoritmos",
+          cat: "sys",
+          tags: ["python", "algorithms", "dynamic-programming", "backtracking", "greedy-algorithm"],
+          desc: "Resolución de desafíos técnicos y optimización de algoritmos en Python. Repositorio enfocado en la aplicación práctica de Teoría de Algoritmos."
+        },
+        {
+          name: "taller-de-programacion",
+          cat: "sys",
+          tags: ["rust", "concurrency", "multithreading", "sockets", "channels"],
+          desc: "Taller de programación en Rust: Desafíos prácticos de concurrencia, sincronización de hilos y comunicación cliente-servidor."
+        },
+        {
+          name: "programacion-concurrente",
+          cat: "sys",
+          tags: ["rust", "concurrency", "actor-model", "distributed-algorithms", "petri-nets"],
+          desc: "Implementación en Rust de algoritmos de concurrencia, memoria compartida, Tokio async, modelo de actores, elección de líder (Bully/Ring), 2PC y Redes de Petri."
+        },
+        {
+          name: "curso-sql",
+          cat: "sys",
+          tags: ["sql", "database", "relational-databases", "queries", "sql-exercises"],
+          desc: "Comprehensive SQL Course: Advanced queries (JOINs, Aggregations), Data Manipulation (DML), and Database Objects (Views, Stored Procedures, Functions). Includes practical exercises in relational modeling and administration."
+        },
+        {
+          name: "redes",
+          cat: "sys",
+          tags: ["python", "mininet", "sdn", "udp", "computer-networks"],
+          desc: "Proyectos de redes en Python 3 y Mininet: protocolo de transferencia confiable sobre UDP (Stop & Wait y Selective Repeat) y router SDN con NAT/PAT en OpenFlow 1.0 usando POX."
+        }
+      ];
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+          }[ch];
+        });
+      }
+
+      const gridEl = document.getElementById("repo-grid");
+      const statusEl = document.getElementById("repo-status");
+      const emptyEl = document.getElementById("repo-empty");
+      const searchEl = document.getElementById("repo-search");
+      const moreBtn = document.getElementById("repo-more-btn");
+      const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+      let activeCat = "all";
+      let isExpanded = false;
+
+      function updateFilterCounts() {
+        const counts = { all: REPOS.length, web: 0, data: 0, games: 0, sys: 0 };
+        REPOS.forEach(function (repo) {
+          if (Object.prototype.hasOwnProperty.call(counts, repo.cat)) {
+            counts[repo.cat] += 1;
+          }
+        });
+        Object.keys(counts).forEach(function (key) {
+          const el = document.getElementById("count-" + key);
+          if (el) el.textContent = counts[key];
+        });
+      }
+
+      function renderRepoCard(repo) {
+        const meta = CATEGORY_META[repo.cat] || { label: repo.cat, badgeClass: "cat-sys" };
+        const tagsMarkup = repo.tags.map(function (tag) {
+          return '<span class="repo-tag">' + escapeHtml(tag) + '</span>';
+        }).join("");
+
+        return (
+          '<a class="repo-card" href="' + GH_BASE + encodeURIComponent(repo.name) + '" target="_blank" rel="noopener">' +
+            '<div>' +
+              '<div class="repo-card-top">' +
+                '<span class="cat-badge ' + meta.badgeClass + '">' + escapeHtml(meta.label) + '</span>' +
+                '<span class="card-arrow" aria-hidden="true">↗</span>' +
+              '</div>' +
+              '<h3 class="repo-title">' + escapeHtml(repo.name) + '</h3>' +
+              '<p class="repo-desc" title="' + escapeHtml(repo.desc) + '">' + escapeHtml(repo.desc) + '</p>' +
+            '</div>' +
+            '<div class="repo-tags">' + tagsMarkup + '</div>' +
+          '</a>'
+        );
+      }
+
+      function renderRepos() {
+        const query = searchEl.value.trim().toLowerCase();
+        const filtered = REPOS.filter(function (repo) {
+          const matchesCat = activeCat === "all" || repo.cat === activeCat;
+          if (!matchesCat) return false;
+          if (!query) return true;
+          const haystack = (repo.name + " " + repo.desc + " " + repo.tags.join(" ")).toLowerCase();
+          return haystack.indexOf(query) !== -1;
+        });
+
+        const shouldPaginate = !isExpanded && !query && activeCat === "all";
+        const visibleList = shouldPaginate ? filtered.slice(0, INITIAL_LIMIT) : filtered;
+
+        gridEl.innerHTML = visibleList.map(renderRepoCard).join("");
+        statusEl.textContent = "Mostrando " + visibleList.length + " de " + filtered.length + " repositorios";
+
+        if (filtered.length === 0) {
+          emptyEl.classList.add("is-visible");
+        } else {
+          emptyEl.classList.remove("is-visible");
+        }
+
+        if (shouldPaginate && filtered.length > INITIAL_LIMIT) {
+          moreBtn.hidden = false;
+          moreBtn.textContent = "Mostrar los " + (filtered.length - INITIAL_LIMIT) + " restantes";
+        } else if (isExpanded && !query && activeCat === "all" && filtered.length > INITIAL_LIMIT) {
+          moreBtn.hidden = false;
+          moreBtn.textContent = "Mostrar menos";
+        } else {
+          moreBtn.hidden = true;
+        }
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeCat = btn.getAttribute("data-cat") || "all";
+          isExpanded = false;
+          filterButtons.forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          renderRepos();
+        });
+      });
+
+      searchEl.addEventListener("input", function () {
+        renderRepos();
+      });
+
+      moreBtn.addEventListener("click", function () {
+        isExpanded = !isExpanded;
+        renderRepos();
+      });
+
+      // Copiar correo al portapapeles con fallback
+      const copyBtn = document.getElementById("copy-email-btn");
+      const emailEl = document.getElementById("email-address");
+
+      if (copyBtn && emailEl) {
+        copyBtn.addEventListener("click", function () {
+          const email = emailEl.textContent.trim();
+
+          function showCopiedState() {
+            copyBtn.textContent = "Copiado";
+            copyBtn.classList.add("is-copied");
+            setTimeout(function () {
+              copyBtn.textContent = "Copiar";
+              copyBtn.classList.remove("is-copied");
+            }, 1800);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopiedState).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+
+          function fallbackCopy() {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand("copy");
+              showCopiedState();
+            } catch (err) {
+              copyBtn.textContent = "Seleccionado";
+            }
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
+
+      // Resaltar sección activa en la barra de navegación
+      const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+      const sections = navLinks
+        .map(function (link) {
+          const id = link.getAttribute("href");
+          return id ? document.querySelector(id) : null;
+        })
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window && sections.length) {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              const targetHash = "#" + entry.target.id;
+              navLinks.forEach(function (link) {
+                link.classList.toggle("is-active", link.getAttribute("href") === targetHash);
+              });
+            });
+          },
+          { rootMargin: "-30% 0px -60% 0px" }
+        );
+        sections.forEach(function (sec) {
+          observer.observe(sec);
+        });
+      }
+
+      updateFilterCounts();
+      renderRepos();
+    })();
+  </script>
+</body>
+</html>
